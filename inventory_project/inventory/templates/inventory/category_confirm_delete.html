@@ -1,0 +1,15 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+<h2>Delete Category</h2>
+<div class="alert alert-danger">
+    Are you sure you want to delete category <strong>"{{ category.name }}"</strong>?
+    <br>All products under this category will also be deleted.
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'category_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
